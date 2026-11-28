@@ -60,9 +60,7 @@ A fix is a patch release. A change to an exported name or type, or to the
 statistics payload the builder renders, is a minor release until 1.0; 0.x makes
 no compatibility promise between minor versions.
 
-1. Open a release pull request that sets `version` in `package.json` and points
-   the README's install line at the new tarball,
-   `curlewlabs-com-d1-query-plan-gate-X.Y.Z.tgz`, and merge it.
+1. Open and merge a release pull request that sets `version` in `package.json`.
 2. Wait for the checks on that merge commit on `main` to pass: CI's
    `conclusion` and the code scanning analyses.
 3. Tag the merge commit and push the tag. The tag is `v` and the `package.json`
