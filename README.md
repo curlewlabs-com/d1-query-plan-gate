@@ -303,10 +303,15 @@ Changes to the filters then put that decision back in review.
   scopes, or one that is a keyword SQLite allows as a name; `FROM`/`JOIN` text
   inside a comment or string literal, which is read as SQL; and an index name
   with other characters, which the SCAN rule reads as its leading word
-  characters. A `GROUP BY` inside a subquery, or inside a literal or comment,
-  takes the whole statement out of the key groups. Keep the SQL you lint in
-  the shapes above - a query builder's output usually is - or check that the
-  plan rows you rely on resolve to the right tables.
+  characters. Keep the SQL you lint in the shapes above - a query builder's
+  output usually is - or check that the plan rows you rely on resolve to the
+  right tables.
+
+- The key-group aggregate check scans the SQL text for `GROUP BY`, including
+  in subqueries, after masking single-quoted strings and comments. It reads
+  quoted identifiers as ordinary text, so apostrophes, comment delimiters,
+  or `GROUP BY` text in an identifier can affect the result. Verify the roster
+  for statements with such identifiers.
 
 - **Mutations are outside the range rule, subqueries included.** A retention
   sweep seeks the old end of its table on purpose, as often through a subquery
