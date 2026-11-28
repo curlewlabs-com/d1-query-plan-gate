@@ -72,7 +72,7 @@ The package is `@curlewlabs-com/d1-query-plan-gate`. It is not on the npm
 registry: install it from the GitHub release tarball, with an exact pin:
 
 ```sh
-bun add https://github.com/curlewlabs-com/d1-query-plan-gate/releases/download/v0.5.0/curlewlabs-com-d1-query-plan-gate-0.5.0.tgz
+bun add https://github.com/curlewlabs-com/d1-query-plan-gate/releases/download/v0.6.0/curlewlabs-com-d1-query-plan-gate-0.6.0.tgz
 ```
 
 The package ships TypeScript sources; Vitest, Wrangler and Bun compile them.
