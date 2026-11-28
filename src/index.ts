@@ -1,12 +1,7 @@
 // The package's public surface: the database interface, plan moves per schema
 // delta, the plan lint, and production-shape statistics.
 
-export {
-  assertUniqueNames,
-  explainAll,
-  explainSql,
-  explainStatement,
-} from "./database";
+export { explainAll, explainSql } from "./database";
 export type {
   NamedQuery,
   PlanDatabase,
@@ -15,6 +10,20 @@ export type {
   PlanStatement,
 } from "./database";
 export * from "./index-walk-plans";
-export * from "./plan-delta";
+export {
+  acknowledgementDrift,
+  formatPlanPairs,
+  measuredMoves,
+  movedQueries,
+  planSweep,
+  renderPlanMovesModule,
+  unplannableQueries,
+} from "./plan-delta";
+export type {
+  AcknowledgementDrift,
+  PlanMove,
+  PlanMovesModuleOptions,
+  PlanPairLabels,
+} from "./plan-delta";
 export * from "./plan-lint";
 export * from "./stats";

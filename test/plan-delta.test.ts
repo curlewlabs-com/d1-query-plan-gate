@@ -1,17 +1,16 @@
 import { describe, expect, it } from "vitest";
 import { env } from "cloudflare:workers";
 import {
-  UNPLANNABLE,
   explainAll,
   acknowledgementDrift,
   measuredMoves,
   movedQueries,
   planSweep,
-  renderPlan,
   renderPlanMovesModule,
   unplannableQueries,
   type NamedQuery,
 } from "../src/index";
+import { renderPlan, UNPLANNABLE } from "../src/plan-delta";
 
 const PROBE_DDL = [
   "DROP TABLE IF EXISTS plan_delta_probe",
