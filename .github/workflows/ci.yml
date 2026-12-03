@@ -35,7 +35,7 @@ jobs:
         run: bun install --frozen-lockfile
       - name: Typecheck
         run: bun run typecheck
-      - uses: curlewlabs-com/ci-baseline/typed@9ae039f776728085da554488c72fdac12c967e19 # v0.3.12
+      - uses: curlewlabs-com/ci-baseline/typed@bf61951553d16503937378ef153eed9969cfc761 # v0.3.13
       - name: Test on D1 in workerd
         run: bun run test
       - name: Pack
@@ -61,7 +61,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: curlewlabs-com/ci-baseline@9ae039f776728085da554488c72fdac12c967e19 # v0.3.12
+      - uses: curlewlabs-com/ci-baseline@bf61951553d16503937378ef153eed9969cfc761 # v0.3.13
 
   # The one check branch protection requires, so adding a job means adding it
   # to needs here rather than editing the repository's settings.
